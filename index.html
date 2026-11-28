@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mojitazz Artesanal</title>
+<meta name="description" content="Mojitazz Artesanal: repostería y pizzería artesanal en Guápiles. Pedidos el fin de semana, entrega el lunes. Express gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Lora:ital,wght@0,500;1,500&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, de vecino, con orgullo artesanal: "sin prisa, con paciencia".
+   IDEA: la mesa de la casa donde se hornea + la libreta de pedidos del fin de semana.
+   PICTURE: fotos reales como polaroids sobre la mesa; el pedido como un ticket de papel.
+   COLOUR and TYPE: crema y café chocolate de la marca, verde oliva de apoyo, caramelo de acento; Caveat Brush para la firma, Nunito para leer, Lora itálica para la voz pausada.
+   LAYOUT: portada con polaroids, franja oscura de temporada, menú en dos mundos (Repostería / Pizzería), cómo pedir, pie. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7ecd9,#1c120c);--card:light-dark(#fffaf1,#2a1c14);--ink:light-dark(#3a2316,#f3e6d2);
+--soft:light-dark(#7a5a45,#c9b39a);--choco:light-dark(#4a2c1d,#f3e6d2);--olive:light-dark(#5f6e2f,#a9b86d);
+--olive-bg:light-dark(#e6e2c4,#2c2c17);--caramel:#c9923f;--line:light-dark(#e4d3b8,#3d2b20);--deep:#24150e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h2{font:900 clamp(30px,4.4vw,46px)/1.06 Nunito,sans-serif;color:var(--choco)}
+.voice{font:italic 500 clamp(19px,2.2vw,24px)/1.4 Lora,serif}
+.brush{font-family:"Caveat Brush",cursive;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.btn.main{background:#4a2c1d;color:#fff7ea}
+.btn.ghost{background:transparent;color:var(--choco);box-shadow:inset 0 0 0 2px var(--choco)}
+.btn.wa{background:#1f8f4e;color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--choco);font-size:32px;line-height:1}
+.logo small{display:block;font:800 11px Nunito;letter-spacing:.32em;color:var(--olive);margin-top:-2px}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px;font-size:15px}
+.nav nav a:hover{background:var(--olive-bg)}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto;min-height:44px;padding:0 16px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,10vw,128px);color:var(--choco);line-height:.9}
+.hero .art{display:block;font:800 clamp(14px,1.6vw,18px) Nunito;letter-spacing:.42em;color:var(--olive);margin:8px 0 22px}
+.hero .voice{color:var(--ink);max-width:30ch}
+.hero .voice em{color:var(--caramel);font-style:italic}
+.hero p.lead{color:var(--soft);max-width:46ch;margin:14px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:15px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--caramel);flex:none}
+.status.open i{background:#2fa35f;box-shadow:0 0 0 5px #2fa35f33}
+.table{position:relative;height:clamp(440px,50vw,620px)}
+.pol{position:absolute;background:#fffdf8;padding:10px 10px 38px;border-radius:4px;box-shadow:0 18px 40px #3a23163a,0 2px 6px #3a23162a;transition:transform .4s}
+.pol img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.pol span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:22px "Caveat Brush",cursive;color:#4a2c1d}
+.p1{width:54%;height:56%;left:2%;top:2%;transform:rotate(-5deg)}
+.p2{width:44%;height:54%;right:0;top:4%;transform:rotate(6deg)}
+.p3{width:48%;height:38%;left:26%;bottom:0;transform:rotate(-1.5deg);z-index:2}
+.table:hover .p1{transform:rotate(-7deg) translate(-6px,-4px)}.table:hover .p2{transform:rotate(8deg) translate(6px,-4px)}
+.leaf{position:absolute;color:var(--olive);opacity:.55;pointer-events:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.table{height:470px;margin-top:8px}}
+
+/* temporada */
+.season{background:radial-gradient(120% 90% at 80% 20%,#4b2a18 0%,var(--deep) 60%);color:#f3e6d2}
+.season .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.season .tag{display:inline-block;font:800 13px Nunito;color:#e7c27f;border:1px solid #e7c27f66;padding:6px 14px;border-radius:999px}
+.season h2{color:#f7ecd9;font:500 clamp(34px,5vw,56px)/1.05 Lora,serif;margin:16px 0}
+.season h2 em{color:#e7c27f}
+.season p{color:#d9c5ab;max-width:50ch}
+.season .frame{border:1px solid #e7c27f55;padding:12px;border-radius:6px;box-shadow:0 30px 60px #0008}
+.season .frame img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:3px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0 26px}
+.facts b{display:block;font:italic 500 clamp(30px,4vw,40px)/1 Lora,serif;color:#e7c27f}
+.facts span{font-size:14px;color:#cdb796}
+@media(max-width:760px){.season .wrap{grid-template-columns:1fr}.season .frame{order:-1}}
+
+/* menú */
+.menuhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.menuhead p{margin:8px 0 0;color:var(--soft)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:999px}
+.tabs button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:900 17px Nunito;cursor:pointer}
+.tabs button[aria-selected=true]{background:#4a2c1d;color:#fff7ea}
+.cat{display:flex;align-items:center;gap:14px;margin:34px 0 16px}
+.cat h3{font:900 15px Nunito;background:var(--olive);color:light-dark(#fff,#1c120c);padding:8px 18px;border-radius:999px}
+.cat::after{content:"";flex:1;height:2px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;left:10px;top:10px;background:#24150ee0;color:#e7c27f;font:800 12px Nunito;padding:5px 10px;border-radius:999px}
+.item .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h4{margin:0;font:900 18px/1.2 Nunito;color:var(--choco)}
+.item .d{margin:0;font-size:14.5px;color:var(--soft);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font:900 19px Nunito;color:var(--choco);white-space:nowrap}
+.price small{display:block;font:700 12.5px Nunito;color:var(--soft)}
+.price.tbd{font-size:15px;color:var(--caramel)}
+.step{display:flex;align-items:center;background:var(--bg);border-radius:999px;border:1px solid var(--line)}
+.step button{width:44px;height:44px;border:0;background:transparent;font:900 20px Nunito;color:var(--choco);cursor:pointer;border-radius:50%}
+.step output{min-width:22px;text-align:center;font-weight:900}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#4a2c1d;color:#fff7ea;font:800 15px Nunito;cursor:pointer}
+.note{font-size:13.5px;color:var(--soft);margin-top:18px}
+
+/* cómo pedir */
+.how{background:var(--olive-bg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.st{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.st .when{font:30px "Caveat Brush",cursive;color:var(--caramel);line-height:1}
+.st h3{font:900 20px Nunito;color:var(--choco);margin:8px 0 6px}
+.st p{margin:0;color:var(--soft);font-size:15px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.perks span{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:800;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* historia */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.story .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story .duo img{border-radius:16px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.story .duo img:nth-child(2){margin-top:40px}
+.story p{color:var(--soft);max-width:52ch}
+.story .voice{color:var(--choco);margin:18px 0}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
+
+/* pedido (ticket) */
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;border:0;background:#4a2c1d;color:#fff7ea;font:900 16px Nunito;box-shadow:0 12px 30px #0005;cursor:pointer}
+.fab.on{display:inline-flex}
+.fab b{background:var(--caramel);color:#24150e;border-radius:999px;padding:2px 10px}
+.veil{position:fixed;inset:0;background:#0007;z-index:40;display:none}
+.veil.on{display:block}
+.ticket{position:fixed;z-index:41;right:0;top:0;bottom:0;width:min(420px,100%);background:#fffaf0;color:#3a2316;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-20px 0 50px #0005}
+.ticket.on{transform:none}
+.ticket header{position:static;background:none;backdrop-filter:none;border-bottom:2px dashed #d9c3a2;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.ticket h3{font:34px "Caveat Brush",cursive;color:#4a2c1d}
+.ticket .x{width:44px;height:44px;border-radius:50%;border:0;background:#f1e3cc;font:900 20px Nunito;cursor:pointer;color:#4a2c1d}
+.lines{flex:1;overflow:auto;padding:10px 20px}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dotted #d9c3a2}
+.ln .q{font-weight:900}
+.ln .n{font-weight:700;font-size:15px}
+.ln .n small{display:block;color:#7a5a45;font-weight:600}
+.ln .v{font-weight:900;white-space:nowrap}
+.ln button{grid-column:2;justify-self:start;border:0;background:none;color:#a3542b;font:700 13px Nunito;padding:4px 0;cursor:pointer;min-height:32px}
+.empty{color:#7a5a45;text-align:center;padding:40px 10px}
+.foot{padding:16px 20px 20px;border-top:2px dashed #d9c3a2;display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font:900 20px Nunito}
+.foot .tbd{font-size:13.5px;color:#7a5a45;margin:0}
+.foot label{font:800 13px Nunito;color:#7a5a45}
+.foot input{width:100%;min-height:46px;border:1px solid #d9c3a2;border-radius:12px;padding:0 12px;font:16px Nunito;background:#fff;color:#3a2316}
+.foot .btn{width:100%}
+.geo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;border:1.5px dashed #5f6e2f;background:#f1f0dc;color:#4a5524;font:800 15px Nunito;cursor:pointer}
+.geo.ok{border-style:solid;background:#e3f2e6;border-color:#1f8f4e;color:#17653a}
+.geomsg{margin:0;font-size:13px;color:#7a5a45}
+.geomsg a{color:#1f8f4e;font-weight:800}
+.foot .sm{font-size:13px;color:#7a5a45;margin:0;text-align:center}
+
+/* pie */
+footer{background:#4a2c1d;color:#f3e6d2}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer .logo{color:#f7ecd9;font-size:44px}
+footer .logo small{color:#c9d48f}
+footer h4{margin:0 0 10px;font:900 16px Nunito;color:#e7c27f}
+footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
+.sign{text-align:center;font-size:12px;color:#c9b39a;padding:14px 16px 18px;border-top:1px solid #ffffff1a;margin-top:28px}
+.sign a{text-decoration:none;font-weight:900;background:linear-gradient(90deg,#8b93ff,#c99bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo brush" href="#inicio">Mojitazz<small>ARTESANAL</small></a>
+    <nav aria-label="Secciones">
+      <a href="#temporada">Temporada</a>
+      <a href="#reposteria">Repostería</a>
+      <a href="#pizzeria">Pizzería</a>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn wa" id="navWa" href="#">Pedir</a>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <svg class="leaf" width="180" height="180" viewBox="0 0 100 100" style="left:-30px;bottom:-20px" aria-hidden="true"><path d="M10 90 C30 60 50 40 90 12" stroke="currentColor" stroke-width="3" fill="none"/><g fill="currentColor"><ellipse cx="34" cy="62" rx="12" ry="5" transform="rotate(-50 34 62)"/><ellipse cx="50" cy="46" rx="12" ry="5" transform="rotate(-30 50 46)"/><ellipse cx="66" cy="32" rx="11" ry="4.5" transform="rotate(-60 66 32)"/><ellipse cx="44" cy="70" rx="11" ry="4.5" transform="rotate(10 44 70)"/></g></svg>
+  <div class="wrap">
+    <div>
+      <h1 class="brush">Mojitazz</h1>
+      <span class="art">ARTESANAL</span>
+      <p class="voice">Hay sabores que <em>no se improvisan.</em></p>
+      <p class="lead">Repostería y pizzas hechas en casa, sin prisa y con paciencia, para Guápiles y alrededores. Pedí el fin de semana y te lo llevamos el lunes, con express gratis.</p>
+      <div class="ctas">
+        <a class="btn main" href="#reposteria">Ver el menú</a>
+        <a class="btn ghost" href="#como-pedir">Cómo pedir</a>
+      </div>
+      <div class="status" id="status"><i></i><span></span></div>
+    </div>
+    <div class="table" aria-hidden="true">
+      <figure class="pol p1" style="margin:0"><img src="img/temporada.jpg" alt=""><span>Queque de temporada</span></figure>
+      <figure class="pol p2" style="margin:0"><img src="img/canela.jpg" alt=""><span>Recién horneado</span></figure>
+      <figure class="pol p3" style="margin:0"><img src="img/pz-albahaca.jpg" alt=""><span>Pizza casera</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band season" id="temporada">
+  <div class="wrap">
+    <div>
+      <span class="tag">Edición limitada · noviembre y diciembre</span>
+      <h2>Queque <em>de Temporada</em></h2>
+      <p class="voice" style="color:#f3e6d2">Sin prisa. Con paciencia.</p>
+      <p>Frutas maceradas en licor que esperan un año entero su momento, almendras y una miga oscura y húmeda. Es el queque que resume lo que somos: algo que no se hace de la noche a la mañana.</p>
+      <div class="facts">
+        <div><b>1 año</b><span>de frutas maceradas</span></div>
+        <div><b>₡3500</b><span>bandejita entera</span></div>
+      </div>
+      <button class="btn" style="background:#e7c27f;color:#24150e" data-add="temporada">Agregar al pedido</button>
+    </div>
+    <div class="frame"><img src="img/temporada-entero.jpg" alt="Queque de temporada con frutas confitadas y almendras" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="menuhead">
+      <div>
+        <h2>Nuestro menú</h2>
+        <p>Agregá lo que querás y armamos tu pedido para WhatsApp.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-rep" aria-selected="true" aria-controls="p-rep">Repostería</button>
+        <button role="tab" id="t-piz" aria-selected="false" aria-controls="p-piz">Pizzería</button>
+      </div>
+    </div>
+    <div id="p-rep" role="tabpanel" aria-labelledby="t-rep"></div>
+    <div id="p-piz" role="tabpanel" aria-labelledby="t-piz" hidden></div>
+  </div>
+</section>
+
+<section class="band how" id="como-pedir">
+  <div class="wrap">
+    <h2>Cómo pedir</h2>
+    <div class="steps">
+      <div class="st"><div class="when">Sábado y domingo</div><h3>Hacé tu pedido</h3><p>Escribinos por WhatsApp o armá tu pedido aquí mismo en la página.</p></div>
+      <div class="st"><div class="when">Al confirmar</div><h3>Pagá con Sinpe Móvil</h3><p>Te confirmamos el pedido y el total por WhatsApp.</p></div>
+      <div class="st"><div class="when">El lunes</div><h3>Te lo llevamos</h3><p>Entregamos en Guápiles y alrededores: Cariari, Rita, El Humo y más.</p></div>
+    </div>
+    <div class="perks"><span>Express gratis</span><span>Sinpe Móvil</span><span>Guápiles y alrededores</span><span>Entregas los lunes</span></div>
+  </div>
+</section>
+
+<section class="band story" id="nosotros">
+  <div class="wrap">
+    <div class="duo">
+      <img src="img/queso-crema.jpg" alt="Pancitos rellenos de queso crema" loading="lazy">
+      <img src="img/chocolate.jpg" alt="Porción de queque de chocolate" loading="lazy">
+    </div>
+    <div>
+      <h2>Hecho a mano, como se hacen las cosas que valen la pena</h2>
+      <p class="voice">Sabor casero en cada detalle.</p>
+      <p>En Mojitazz cada pancito, queque y pizza se prepara en casa, en tandas pequeñas y con ingredientes que se ven. Lo artesanal toma tiempo, esfuerzo y dedicación, y eso es justamente lo que queremos que se sienta en cada mordida.</p>
+      <p class="brush" style="font-size:34px;color:var(--caramel);margin:14px 0 0">¡Cometelo con ganas!</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <div>
+        <div class="logo brush">Mojitazz<small>ARTESANAL</small></div>
+        <p style="margin-top:12px">Repostería y pizzería artesanal.</p>
+      </div>
+      <div>
+        <h4>Pedidos</h4>
+        <p>WhatsApp: <b>8728-6418</b></p>
+        <p>Pedidos: sábado y domingo</p>
+        <p>Entregas: lunes</p>
+        <p><a id="footWa" href="#">Escribinos por WhatsApp</a></p>
+      </div>
+      <div>
+        <h4>Entregas</h4>
+        <p>Guápiles y alrededores</p>
+        <p>Cariari, Rita, El Humo</p>
+        <p>Express gratis · Sinpe Móvil</p>
+      </div>
+    </div>
+  </div>
+  <div class="sign">Hecho por <a href="https://andygu444.github.io/rfcreativestudio/" title="RF Creative Studio" target="_blank" rel="noopener">RF</a></div>
+</footer>
+
+<button class="fab" id="fab" aria-label="Ver mi pedido">Mi pedido <b id="fabN">0</b></button>
+<div class="veil" id="veil"></div>
+<aside class="ticket" id="ticket" aria-label="Tu pedido" aria-hidden="true">
+  <header><h3>Pedido para el lunes</h3><button class="x" id="close" aria-label="Cerrar">×</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="foot">
+    <div class="tot"><span>Total</span><span id="tot">₡0</span></div>
+    <p class="tbd" id="tbd" hidden>Las pizzas y los productos por encargo se cotizan por WhatsApp.</p>
+    <label for="nm">Tu nombre</label><input id="nm" autocomplete="name" placeholder="Ej.: María">
+    <label for="pl">¿Dónde te lo llevamos?</label><input id="pl" placeholder="Ej.: Cariari, frente a la escuela">
+    <button type="button" class="geo" id="geo"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Usar mi ubicación actual</span></button>
+    <p class="geomsg" id="geomsg" hidden></p>
+    <a class="btn wa" id="send" href="#">Enviar pedido por WhatsApp</a>
+    <p class="sm">Se abre WhatsApp con tu pedido listo para enviar al 8728-6418.</p>
+  </div>
+</aside>
+
+<script>
+{
+const PHONE='50687286418';
+const fmt=n=>'₡'+n;
+const MENU={
+rep:[
+ {cat:'Pancitos',items:[
+  {id:'caseritos',n:'Caseritos',d:'Pancito suave de la casa, dorado y brillante.',img:'caseritos',p:1000,u:'paquete de 5'},
+  {id:'quesocrema',n:'Rellenos de queso crema',d:'Masa esponjosa con corazón cremoso.',img:'queso-crema',p:1000,u:'paquete de 4'},
+  {id:'quesoazucar',n:'Empanaditas de queso y azúcar',d:'Hojaldre crujiente con costra de azúcar.',img:'queso-azucar',p:1000,u:'paquete de 4'}]},
+ {cat:'Quequitos',items:[
+  {id:'temporada',n:'Sabor de temporada',d:'Frutas maceradas un año en licor y almendras.',img:'temporada',p:3500,u:'bandejita entera',b:'Edición limitada'},
+  {id:'zanahoria',n:'Queque de zanahoria',d:'Húmedo, especiado y con cobertura cremosa.',img:'zanahoria',p:2000,u:'unidad'},
+  {id:'naranja',n:'Naranja con chocolate',d:'Miga de naranja con crema y virutas de chocolate.',img:'naranja',p:2500,u:'unidad'},
+  {id:'chocolate',n:'Chocolate',d:'Porción de queque de chocolate con relleno.',img:'chocolate',p:1500,u:'porción'}]},
+ {cat:'Antojitos',items:[
+  {id:'pollo',n:'Empanaditas de pollo',d:'Masa casera con ajonjolí y relleno de pollo.',img:'pollo',p:1500,u:'paquete de 4'},
+  {id:'dulceleche',n:'Empanaditas de dulce de leche',d:'Dulces, suaves y con mucho dulce de leche.',img:'dulce-leche',p:1500,u:'paquete de 4'}]},
+ {cat:'Por encargo',items:[
+  {id:'canela',n:'Rollos de canela',d:'Con hilos de chocolate.',img:'canela',p:0},
+  {id:'coco',n:'Queque de coco',d:'Con coco rallado por encima.',img:'coco',p:0},
+  {id:'decorado',n:'Queque decorado',d:'Con rosetones de crema en el color que querás.',img:'crema-rosada',p:0}]}
+],
+piz:[
+ {cat:'Pizzas artesanales',items:[
+  {id:'pz-pepperoni',n:'Pepperoni',d:'Salsa de tomate, mucho queso, pepperoni y orégano.',img:'pz-pepperoni',p:0},
+  {id:'pz-jamon',n:'Jamón y queso',d:'Jamón picadito, queso gratinado y orégano.',img:'pz-jamon',p:0},
+  {id:'pz-albahaca',n:'Albahaca y cebolla morada',d:'Queso, chile dulce, cebolla morada y albahaca fresca.',img:'pz-albahaca',p:0},
+  {id:'pz-vegetal',n:'Suprema picante',d:'Jalapeño, tomate cherry, aceitunas, cebolla morada y más.',img:'pz-vegetal',p:0}]}
+]};
+const ALL={};for(const k in MENU)for(const c of MENU[k])for(const i of c.items)ALL[i.id]=i;
+
+let cart={};try{cart=JSON.parse(localStorage.getItem('mojitazz-pedido')||'{}')||{}}catch(e){cart={}}
+for(const id in cart)if(!ALL[id])delete cart[id];
+const save=()=>{try{localStorage.setItem('mojitazz-pedido',JSON.stringify(cart))}catch(e){}};
+
+const card=i=>`<article class="item">
+ <div class="ph"><img src="img/${i.img}.jpg" alt="${i.n}" loading="lazy">${i.b?`<span class="badge">${i.b}</span>`:''}</div>
+ <div class="bd"><h4>${i.n}</h4><p class="d">${i.d}</p>
+  <div class="row">${i.p?`<div class="price">${fmt(i.p)}<small>${i.u}</small></div>`:`<div class="price tbd">Precio por confirmar</div>`}
+   <div data-ctl="${i.id}"></div></div></div></article>`;
+const ctl=id=>cart[id]?`<div class="step"><button data-dec="${id}" aria-label="Quitar uno">−</button><output>${cart[id]}</output><button data-add="${id}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-add="${id}">Agregar</button>`;
+const render=(k,el)=>{el.innerHTML=MENU[k].map(c=>`<div class="cat"><h3>${c.cat}</h3></div><div class="grid">${c.items.map(card).join('')}</div>`).join('')+(k==='piz'?'<p class="note">Los precios y tamaños de las pizzas se confirman por WhatsApp al hacer tu pedido.</p>':'<p class="note">Los productos por encargo se cotizan por WhatsApp.</p>')};
+const pRep=document.getElementById('p-rep'),pPiz=document.getElementById('p-piz');
+render('rep',pRep);render('piz',pPiz);
+
+const msg=()=>{
+ const ids=Object.keys(cart);
+ if(!ids.length)return '¡Hola Mojitazz! Quisiera hacer un pedido para el lunes.';
+ let t='¡Hola Mojitazz! Quiero hacer este pedido para el lunes:\n',sum=0,pend=false;
+ for(const id of ids){const i=ALL[id],q=cart[id];
+  if(i.p){sum+=i.p*q;t+=`\n• ${q} × ${i.n} (${i.u}) - ${fmt(i.p*q)}`}else{pend=true;t+=`\n• ${q} × ${i.n} - precio por confirmar`}}
+ t+=`\n\nTotal: ${fmt(sum)}${pend?' + productos por confirmar':''}`;
+ const nm=document.getElementById('nm').value.trim(),pl=document.getElementById('pl').value.trim();
+ if(nm)t+=`\nNombre: ${nm}`;if(pl)t+=`\nEntrega en: ${pl}`;if(loc)t+=`\nMi ubicación actual: ${loc}`;
+ return t+'\nPago por Sinpe Móvil. ¡Gracias!';
+};
+let loc='';
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+const update=()=>{
+ document.querySelectorAll('[data-ctl]').forEach(d=>d.innerHTML=ctl(d.dataset.ctl));
+ const ids=Object.keys(cart),n=ids.reduce((a,id)=>a+cart[id],0);
+ document.getElementById('fab').classList.toggle('on',n>0);
+ document.getElementById('fabN').textContent=n;
+ let sum=0,pend=false;
+ document.getElementById('lines').innerHTML=ids.length?ids.map(id=>{const i=ALL[id],q=cart[id];if(i.p)sum+=i.p*q;else pend=true;
+  return `<div class="ln"><span class="q">${q}×</span><span class="n">${esc(i.n)}<small>${i.p?esc(i.u):'Precio por confirmar'}</small></span><span class="v">${i.p?fmt(i.p*q):'-'}</span><button data-rm="${id}">Quitar</button></div>`}).join(''):'<p class="empty">Tu pedido está vacío. Agregá algo rico del menú.</p>';
+ document.getElementById('tot').textContent=fmt(sum)+(pend?' +':'');
+ document.getElementById('tbd').hidden=!pend;
+ document.getElementById('send').href=wa(msg());
+ save();
+};
+['navWa','footWa'].forEach(id=>document.getElementById(id).href=wa('¡Hola Mojitazz! Quisiera hacer un pedido para el lunes.'));
+['nm','pl'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.getElementById('send').href=wa(msg())));
+
+// ubicación actual del dispositivo
+const geo=document.getElementById('geo'),gmsg=document.getElementById('geomsg');
+const say=h=>{gmsg.innerHTML=h;gmsg.hidden=false};
+geo.onclick=()=>{
+ if(loc){loc='';geo.classList.remove('ok');geo.querySelector('span').textContent='Usar mi ubicación actual';gmsg.hidden=true;document.getElementById('send').href=wa(msg());return}
+ if(!('geolocation' in navigator)){say('Tu dispositivo no permite compartir la ubicación desde aquí. Podés enviarla desde WhatsApp con el clip 📎 → Ubicación.');return}
+ geo.querySelector('span').textContent='Buscando tu ubicación…';
+ try{navigator.geolocation.getCurrentPosition(p=>{
+   const la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);
+   loc=`https://maps.google.com/?q=${la},${lo}`;
+   geo.classList.add('ok');geo.querySelector('span').textContent='Ubicación agregada ✓ (tocá para quitarla)';
+   say(`Se enviará con tu pedido. <a href="${loc}" target="_blank" rel="noopener">Ver en Maps</a>`);
+   document.getElementById('send').href=wa(msg());
+  },e=>{
+   geo.querySelector('span').textContent='Usar mi ubicación actual';
+   say(e.code===1?'No diste permiso de ubicación. Podés activarlo en tu navegador o enviarla desde WhatsApp con el clip 📎 → Ubicación.':'No pudimos obtener tu ubicación. Intentá de nuevo o escribí la dirección arriba.');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000})
+ }catch(err){geo.querySelector('span').textContent='Usar mi ubicación actual';say('No pudimos pedir la ubicación aquí. Escribí la dirección o enviala desde WhatsApp.')}
+};
+const tk=document.getElementById('ticket'),veil=document.getElementById('veil');
+const openT=v=>{tk.classList.toggle('on',v);veil.classList.toggle('on',v);tk.setAttribute('aria-hidden',!v)};
+document.getElementById('fab').onclick=()=>openT(true);
+document.getElementById('close').onclick=()=>openT(false);
+veil.onclick=()=>openT(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openT(false)});
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]'),d=e.target.closest('[data-dec]'),r=e.target.closest('[data-rm]');
+ if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;update();if(a.closest('.season'))a.textContent='¡Agregado! ('+cart[id]+')'}
+ if(d){const id=d.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];update()}
+ if(r){delete cart[r.dataset.rm];update()}
+});
+
+const tRep=document.getElementById('t-rep'),tPiz=document.getElementById('t-piz');
+const show=k=>{const rep=k!=='pizzeria';tRep.setAttribute('aria-selected',rep);tPiz.setAttribute('aria-selected',!rep);pRep.hidden=!rep;pPiz.hidden=rep};
+tRep.onclick=()=>{show('reposteria');history.replaceState(null,'','#reposteria')};
+tPiz.onclick=()=>{show('pizzeria');history.replaceState(null,'','#pizzeria')};
+document.querySelectorAll('.tabs button').forEach((b,i,all)=>b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=all[(i+1)%2];o.focus();o.click()}}));
+const route=()=>{const h=location.hash.slice(1);if(h==='reposteria'||h==='pizzeria'){show(h);document.getElementById('menu').scrollIntoView()}};
+window.addEventListener('hashchange',route);route();
+
+// estado de pedidos según el día en Costa Rica
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));
+const dow=now.getDay(),mon=new Date(now);mon.setDate(now.getDate()+((8-dow)%7||7));
+const fecha=mon.toLocaleDateString('es-CR',{day:'numeric',month:'long'});
+const st=document.getElementById('status'),open=dow===6||dow===0;
+st.classList.toggle('open',open);
+st.querySelector('span').textContent=open?`Pedidos abiertos: entrega el lunes ${fecha}`:`Pedí este fin de semana y recibilo el lunes ${fecha}`;
+
+update();
+}
+</script>
+</body>
+</html>
