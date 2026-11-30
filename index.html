@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mojitazz Artesanal</title>
-<meta name="description" content="Mojitazz Artesanal: repostería y pizzería artesanal en Guápiles. Pedidos el fin de semana, entrega el lunes. Express gratis.">
+<title>Mojitazz Artesanal by RF</title>
+<meta name="description" content="Mojitazz Artesanal by RF: repostería y pizzería artesanal en Guápiles. Pedidos el fin de semana, entrega el lunes. Express gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Lora:ital,wght@0,500;1,500&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -173,10 +173,66 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
 .sign{text-align:center;font-size:12px;color:#c9b39a;padding:14px 16px 18px;border-top:1px solid #ffffff1a;margin-top:28px}
 .sign a{text-decoration:none;font-weight:900;background:linear-gradient(90deg,#8b93ff,#c99bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+.byrf{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:5px 12px 5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft);font:700 13px Nunito}
+.byrf svg{width:34px;height:26px;flex:none}
+.byrf b{font:900 15px Nunito;background:linear-gradient(90deg,#4F5BFF,#A855F7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.byrf:hover{box-shadow:0 4px 14px #4F5BFF33}
+.byrf.big{padding:8px 16px 8px 12px;font-size:14px;white-space:nowrap}.byrf.big svg{width:44px;height:34px}.byrf.big b{font-size:17px}
+@media(max-width:420px){.byrf.big{font-size:12px;gap:5px;padding:6px 12px 6px 8px}.byrf.big svg{width:34px;height:26px}.byrf.big b{font-size:14px}}
+@media(max-width:760px){.nav{gap:8px}.nav .byrf{padding:4px 8px}.nav .byrf span{display:none}.logo{font-size:28px}}
+.rfband{margin-top:34px;padding:36px max(5vw,16px) 30px;border-top:1px solid #ffffff1a;background:#1d120c;text-align:center;display:grid;justify-items:center;gap:10px}
+.rfbig{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#f7ecd9}
+.rfbig svg{width:clamp(84px,14vw,120px);height:auto;aspect-ratio:84/64;flex:none}
+.rfbig .t{text-align:right;display:grid}
+.rfbig small{font:700 14px Nunito;color:#c9b39a}
+.rfbig .t>span{font:900 clamp(30px,5vw,44px)/1 Nunito}
+.rfbig b{background:linear-gradient(90deg,#8b93ff,#d2a6fb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rfbig:hover .rffire{transform:rotate(-3deg) scale(1.04)}.rfbig .rffire{transition:transform .25s}
+.tag2{margin:6px 0 0;font:italic 500 20px Lora,serif;color:#e7c27f}
+.sub{margin:0;max-width:52ch;color:#d9c5ab;font-size:15px}
+.rfcta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:6px;border-radius:999px;background:linear-gradient(90deg,#4F5BFF,#A855F7);color:#fff;font:900 16px Nunito;text-decoration:none}
+.rfcta:hover{filter:brightness(1.1)}
+
+.tw{position:relative;display:inline-block;max-width:100%;font-size:clamp(64px,10vw,128px);line-height:.9}
+.tw h1{font-size:1em;margin:0}
+.byfire{position:absolute;right:-.2em;bottom:-.66em;display:flex;align-items:flex-end;gap:.02em;text-decoration:none;transform:rotate(-9deg);transform-origin:left bottom;transition:transform .3s}
+.byfire:hover{transform:rotate(-5deg) scale(1.06)}
+.byfire .by{font-size:.34em;line-height:1;color:var(--caramel);margin-bottom:.1em}
+.byfire .rffire{width:1.15em;height:auto;margin:0 0 -.14em -.12em}
+.rfbig .rffire{width:clamp(130px,20vw,180px);height:auto;margin:-14px -10px}
+
+.hero .art{margin:6px 0 78px}
+@media(max-width:760px){.byfire{right:-.2em}.hero .art{margin-bottom:50px}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.szs{display:grid;gap:8px;margin-top:8px}
+.sz{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;background:#f3ead9}
+.sz .price{font-size:18px}
+#p-piz{background:radial-gradient(120% 80% at 80% 0%,#2a2a26 0%,#151513 60%);border-radius:28px;padding:clamp(18px,3vw,34px);color:#f2efe6}
+#p-piz .cat h3{background:#3f7d23;color:#fff}
+#p-piz .item{color:var(--choco)}
+#p-piz .badge{background:#3f7d23;color:#fff}
+.pzinfo{margin-top:28px;display:grid;gap:18px}
+.pzhead{text-align:center;display:grid;justify-items:center;gap:8px}
+.pzhead .it{display:flex;height:6px;width:96px;border-radius:3px;overflow:hidden}
+.pzhead .it i{flex:1}.pzhead .it i:nth-child(1){background:#2e9a48}.pzhead .it i:nth-child(2){background:#fff}.pzhead .it i:nth-child(3){background:#d0342c}
+.pzhead h3{margin:0;font:900 clamp(24px,3.4vw,34px)/1.15 Nunito;color:#fff}
+.pzhead h3 em{font:italic 500 1em Lora,serif;color:#9fd36b}
+.pzhead p{margin:0;max-width:60ch;color:#d8d4c8;font-size:15.5px}
+.pzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pzgrid>div{border:1.5px solid #6aa83a88;border-radius:20px;padding:16px 18px;background:#ffffff08}
+.pzgrid h4{display:inline-block;margin:0 0 8px;padding:5px 14px;border-radius:999px;background:#3f7d23;color:#fff;font:900 14px Nunito;letter-spacing:.06em;text-transform:uppercase}
+.pzgrid ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.pzgrid li{position:relative;padding-left:24px;font-size:14.5px;color:#e9e6dc}
+.pzgrid li::before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:#6aa83a;color:#151513;font:900 11px/17px Nunito;text-align:center}
+.pzthanks{margin:0;text-align:center;font:italic 500 20px Lora,serif;color:#f7f3ea}
+.pzthanks span{display:block;margin-top:6px;font:900 17px Nunito;font-style:normal;color:#9fd36b}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F5BFF"/><stop offset="1" stop-color="#A855F7"/></linearGradient><linearGradient id="rfg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa1ff"/><stop offset="1" stop-color="#d2a6fb"/></linearGradient></defs><symbol id="rf" viewBox="0 0 84 64"><path fill="url(#rfg)" fill-rule="evenodd" transform="translate(6 0) skewX(-10)" d="M8 8H28C40 8 46 14 46 22C46 29 41 34 34 35L46 56H34L24 37H18V56H8ZM18 17V28H27C32 28 35 26 35 22.5C35 19 32 17 27 17Z"/><path fill="#FF7A45" d="M58 8H82L78 21H54ZM53 27H72L68 40H49Z"/></symbol><symbol id="rfl" viewBox="0 0 84 64"><path fill="url(#rfg2)" fill-rule="evenodd" transform="translate(6 0) skewX(-10)" d="M8 8H28C40 8 46 14 46 22C46 29 41 34 34 35L46 56H34L24 37H18V56H8ZM18 17V28H27C32 28 35 26 35 22.5C35 19 32 17 27 17Z"/><path fill="#FF7A45" d="M58 8H82L78 21H54ZM53 27H72L68 40H49Z"/></symbol></svg>
 
 <header>
   <div class="nav">
@@ -196,7 +252,8 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
   <svg class="leaf" width="180" height="180" viewBox="0 0 100 100" style="left:-30px;bottom:-20px" aria-hidden="true"><path d="M10 90 C30 60 50 40 90 12" stroke="currentColor" stroke-width="3" fill="none"/><g fill="currentColor"><ellipse cx="34" cy="62" rx="12" ry="5" transform="rotate(-50 34 62)"/><ellipse cx="50" cy="46" rx="12" ry="5" transform="rotate(-30 50 46)"/><ellipse cx="66" cy="32" rx="11" ry="4.5" transform="rotate(-60 66 32)"/><ellipse cx="44" cy="70" rx="11" ry="4.5" transform="rotate(10 44 70)"/></g></svg>
   <div class="wrap">
     <div>
-      <h1 class="brush">Mojitazz</h1>
+      <div class="tw"><h1 class="brush">Mojitazz</h1>
+      <a class="byfire" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio" aria-label="by RF, RF Creative Studio"><span class="by brush">by</span><img class="rffire" id="rffsrc" src="img/rf-fuego.webp" alt="" width="280" height="197"></a></div>
       <span class="art">ARTESANAL</span>
       <p class="voice">Hay sabores que <em>no se improvisan.</em></p>
       <p class="lead">Repostería y pizzas hechas en casa, sin prisa y con paciencia, para Guápiles y alrededores. Pedí el fin de semana y te lo llevamos el lunes, con express gratis.</p>
@@ -297,7 +354,15 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
       </div>
     </div>
   </div>
-  <div class="sign">Hecho por <a href="https://andygu444.github.io/rfcreativestudio/" title="RF Creative Studio" target="_blank" rel="noopener">RF</a></div>
+  <div class="rfband">
+    <a class="rfbig" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio" aria-label="Esta página fue hecha por RF Creative Studio">
+      <span class="t"><small>Esta página fue</small><span>hecha por</span></span>
+      <img class="rffire" data-rff alt="" width="280" height="197">
+    </a>
+    <p class="tag2">RF Creative Studio · Ideas que conectan</p>
+    <p class="sub">Diseñamos páginas web, identidad de marca y publicidad para negocios de Costa Rica. ¿Querés una página como esta para tu emprendimiento?</p>
+    <a class="rfcta" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener">Conocé a RF</a>
+  </div>
 </footer>
 
 <button class="fab" id="fab" aria-label="Ver mi pedido">Mi pedido <b id="fabN">0</b></button>
@@ -307,7 +372,7 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
   <div class="lines" id="lines"></div>
   <div class="foot">
     <div class="tot"><span>Total</span><span id="tot">₡0</span></div>
-    <p class="tbd" id="tbd" hidden>Las pizzas y los productos por encargo se cotizan por WhatsApp.</p>
+    <p class="tbd" id="tbd" hidden>Los productos por encargo se cotizan por WhatsApp.</p>
     <label for="nm">Tu nombre</label><input id="nm" autocomplete="name" placeholder="Ej.: María">
     <label for="pl">¿Dónde te lo llevamos?</label><input id="pl" placeholder="Ej.: Cariari, frente a la escuela">
     <button type="button" class="geo" id="geo"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Usar mi ubicación actual</span></button>
@@ -320,7 +385,8 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
 <script>
 {
 const PHONE='50687286418';
-const fmt=n=>'₡'+n;
+const fmt=n=>'₡'+Number(n).toLocaleString('es-CR');
+const IMG={"canela": "img/canela.jpg", "caseritos": "img/caseritos.jpg", "chocolate": "img/chocolate.jpg", "coco": "img/coco.jpg", "crema-rosada": "img/crema-rosada.jpg", "dulce-leche": "img/dulce-leche.jpg", "naranja": "img/naranja.jpg", "pollo": "img/pollo.jpg", "pz-albahaca": "img/pz-albahaca.jpg", "pz-jamon": "img/pz-jamon.jpg", "pz-pepperoni-macro": "img/pz-pepperoni-macro.jpg", "pz-pepperoni": "img/pz-pepperoni.jpg", "pz-picante": "img/pz-picante.jpg", "pz-vegetal": "img/pz-vegetal.jpg", "queso-azucar": "img/queso-azucar.jpg", "queso-crema": "img/queso-crema.jpg", "temporada-entero": "img/temporada-entero.jpg", "temporada": "img/temporada.jpg", "virutas": "img/virutas.jpg", "zanahoria": "img/zanahoria.jpg"};
 const MENU={
 rep:[
  {cat:'Pancitos',items:[
@@ -341,38 +407,41 @@ rep:[
   {id:'decorado',n:'Queque decorado',d:'Con rosetones de crema en el color que querás.',img:'crema-rosada',p:0}]}
 ],
 piz:[
- {cat:'Pizzas artesanales',items:[
-  {id:'pz-pepperoni',n:'Pepperoni',d:'Salsa de tomate, mucho queso, pepperoni y orégano.',img:'pz-pepperoni',p:0},
-  {id:'pz-jamon',n:'Jamón y queso',d:'Jamón picadito, queso gratinado y orégano.',img:'pz-jamon',p:0},
-  {id:'pz-albahaca',n:'Albahaca y cebolla morada',d:'Queso, chile dulce, cebolla morada y albahaca fresca.',img:'pz-albahaca',p:0},
-  {id:'pz-vegetal',n:'Suprema picante',d:'Jalapeño, tomate cherry, aceitunas, cebolla morada y más.',img:'pz-vegetal',p:0}]}
+ {cat:'Pizzas artesanales · receta italiana',items:[
+  {id:'pz-ortolana',n:'Ortolana',d:'Salsa de tomate natural, queso, hongos frescos, chile dulce, aceitunas negras, cebolla morada, aceite de oliva, tomates cherry y albahaca fresca.',img:'pz-vegetal',sz:[[16,11450],[14,9450]]},
+  {id:'pz-pepperoni',n:'Pepperoni',d:'Salsa de tomate natural, queso mozzarella, aceite de oliva y pepperoni.',img:'pz-pepperoni',sz:[[16,8900],[14,6900]]},
+  {id:'pz-poderosa',n:'La Poderosa',d:'Salsa de tomate natural, queso, hongos frescos, jamón ahumado, cebolla morada, tocineta, pepperoni, salchicha italiana (chorizo magro fresco), aceite de oliva y albahaca fresca.',img:'pz-picante',b:'La más completa',sz:[[16,13400],[14,11450]]},
+  {id:'pz-clasica',n:'Clásica',d:'Salsa de tomate natural, queso mozzarella, aceite de oliva y jamón ahumado.',img:'pz-jamon',sz:[[16,9300],[14,7300]]},
+  {id:'pz-margherita',n:'Margherita',d:'Salsa de tomate natural, queso mozzarella, aceite de oliva, queso de búfala y albahaca fresca.',img:'pz-albahaca',sz:[[16,7995],[14,5995]]}]}
 ]};
-const ALL={};for(const k in MENU)for(const c of MENU[k])for(const i of c.items)ALL[i.id]=i;
+const ALL={};for(const k in MENU)for(const c of MENU[k])for(const i of c.items){ALL[i.id]=i;if(i.sz)for(const [z,pr] of i.sz)ALL[`${i.id}-${z}`]={n:`Pizza ${i.n}`,p:pr,u:`${z}"`,pz:1}}
 
 let cart={};try{cart=JSON.parse(localStorage.getItem('mojitazz-pedido')||'{}')||{}}catch(e){cart={}}
 for(const id in cart)if(!ALL[id])delete cart[id];
 const save=()=>{try{localStorage.setItem('mojitazz-pedido',JSON.stringify(cart))}catch(e){}};
 
 const card=i=>`<article class="item">
- <div class="ph"><img src="img/${i.img}.jpg" alt="${i.n}" loading="lazy">${i.b?`<span class="badge">${i.b}</span>`:''}</div>
+ <div class="ph"><img src="${IMG[i.img]}" alt="${i.n}" loading="lazy">${i.b?`<span class="badge">${i.b}</span>`:''}</div>
  <div class="bd"><h4>${i.n}</h4><p class="d">${i.d}</p>
-  <div class="row">${i.p?`<div class="price">${fmt(i.p)}<small>${i.u}</small></div>`:`<div class="price tbd">Precio por confirmar</div>`}
-   <div data-ctl="${i.id}"></div></div></div></article>`;
+  ${i.sz?`<div class="szs">${i.sz.map(([z,pr])=>`<div class="sz"><div class="price">${fmt(pr)}<small>${z} pulgadas</small></div><div data-ctl="${i.id}-${z}"></div></div>`).join('')}</div>`:`<div class="row">${i.p?`<div class="price">${fmt(i.p)}<small>${i.u}</small></div>`:`<div class="price tbd">Precio por confirmar</div>`}
+   <div data-ctl="${i.id}"></div></div>`}</div></article>`;
 const ctl=id=>cart[id]?`<div class="step"><button data-dec="${id}" aria-label="Quitar uno">−</button><output>${cart[id]}</output><button data-add="${id}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-add="${id}">Agregar</button>`;
-const render=(k,el)=>{el.innerHTML=MENU[k].map(c=>`<div class="cat"><h3>${c.cat}</h3></div><div class="grid">${c.items.map(card).join('')}</div>`).join('')+(k==='piz'?'<p class="note">Los precios y tamaños de las pizzas se confirman por WhatsApp al hacer tu pedido.</p>':'<p class="note">Los productos por encargo se cotizan por WhatsApp.</p>')};
+const render=(k,el)=>{el.innerHTML=MENU[k].map(c=>`<div class="cat"><h3>${c.cat}</h3></div><div class="grid">${c.items.map(card).join('')}</div>`).join('')+(k==='piz'?`<div class="pzinfo"> <div class="pzhead"><span class="it" aria-hidden="true"><i></i><i></i><i></i></span><h3>Sabor italiano, <em>hecho con pasión</em></h3><p>Pizzas artesanales con inspiración en recetas italianas, ingredientes seleccionados y preparadas especialmente para cada cliente.</p></div> <div class="pzgrid">  <div><h4>Pedidos</h4><ul><li>Trabajamos únicamente contra pedido.</li><li>Pedí con anticipación.</li></ul></div>  <div><h4>Pagos</h4><ul><li>Todo pedido se cancela al momento de la entrega.</li><li>No trabajamos con crédito ni fiado.</li><li>Si pagás por Sinpe Móvil, enviá el comprobante antes de la entrega.</li></ul></div>  <div><h4>Entregas a domicilio</h4><ul><li>Organizamos rutas en horarios establecidos.</li><li>Entregamos según la ruta y hora que te comunicamos al confirmar.</li><li>Estate pendiente de tu pedido.</li></ul></div> </div> <p class="pzthanks">¡Gracias por elegirnos y apoyar nuestro emprendimiento! <span>Domicilios: 8728-6418</span></p></div>`:'<p class="note">Los productos por encargo se cotizan por WhatsApp.</p>')};
 const pRep=document.getElementById('p-rep'),pPiz=document.getElementById('p-piz');
 render('rep',pRep);render('piz',pPiz);
 
 const msg=()=>{
  const ids=Object.keys(cart);
  if(!ids.length)return '¡Hola Mojitazz! Quisiera hacer un pedido para el lunes.';
- let t='¡Hola Mojitazz! Quiero hacer este pedido para el lunes:\n',sum=0,pend=false;
+ const hasPz=ids.some(id=>ALL[id].pz),hasRep=ids.some(id=>!ALL[id].pz);
+ let t=`¡Hola Mojitazz! Quiero hacer este pedido${hasRep&&!hasPz?' para el lunes':''}:\n`,sum=0,pend=false;
  for(const id of ids){const i=ALL[id],q=cart[id];
   if(i.p){sum+=i.p*q;t+=`\n• ${q} × ${i.n} (${i.u}) - ${fmt(i.p*q)}`}else{pend=true;t+=`\n• ${q} × ${i.n} - precio por confirmar`}}
  t+=`\n\nTotal: ${fmt(sum)}${pend?' + productos por confirmar':''}`;
  const nm=document.getElementById('nm').value.trim(),pl=document.getElementById('pl').value.trim();
  if(nm)t+=`\nNombre: ${nm}`;if(pl)t+=`\nEntrega en: ${pl}`;if(loc)t+=`\nMi ubicación actual: ${loc}`;
- return t+'\nPago por Sinpe Móvil. ¡Gracias!';
+ if(hasPz)t+='\nPizzas: quedo pendiente de la ruta y hora de entrega.';
+ return t+'\nPago por Sinpe Móvil (envío el comprobante antes de la entrega). ¡Gracias!';
 };
 let loc='';
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
@@ -397,9 +466,12 @@ const update=()=>{
 // ubicación actual del dispositivo
 const geo=document.getElementById('geo'),gmsg=document.getElementById('geomsg');
 const say=h=>{gmsg.innerHTML=h;gmsg.hidden=false};
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const WAHELP='Mientras tanto, podés enviarla desde WhatsApp: botón de adjuntar → Ubicación.';
+const reset=()=>geo.querySelector('span').textContent='Usar mi ubicación actual';
 geo.onclick=()=>{
- if(loc){loc='';geo.classList.remove('ok');geo.querySelector('span').textContent='Usar mi ubicación actual';gmsg.hidden=true;document.getElementById('send').href=wa(msg());return}
- if(!('geolocation' in navigator)){say('Tu dispositivo no permite compartir la ubicación desde aquí. Podés enviarla desde WhatsApp con el clip 📎 → Ubicación.');return}
+ if(loc){loc='';geo.classList.remove('ok');reset();gmsg.hidden=true;document.getElementById('send').href=wa(msg());return}
+ if(!('geolocation' in navigator)){say('Este dispositivo no permite compartir la ubicación desde la página. '+WAHELP);return}
  geo.querySelector('span').textContent='Buscando tu ubicación…';
  try{navigator.geolocation.getCurrentPosition(p=>{
    const la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);
@@ -408,10 +480,12 @@ geo.onclick=()=>{
    say(`Se enviará con tu pedido. <a href="${loc}" target="_blank" rel="noopener">Ver en Maps</a>`);
    document.getElementById('send').href=wa(msg());
   },e=>{
-   geo.querySelector('span').textContent='Usar mi ubicación actual';
-   say(e.code===1?'No diste permiso de ubicación. Podés activarlo en tu navegador o enviarla desde WhatsApp con el clip 📎 → Ubicación.':'No pudimos obtener tu ubicación. Intentá de nuevo o escribí la dirección arriba.');
+   reset();
+   if(e.code===1&&inFrame)say('Esta vista previa bloquea la ubicación. Abrí la página directamente en tu navegador y funcionará. '+WAHELP);
+   else if(e.code===1)say('El navegador tiene la ubicación bloqueada para esta página. Tocá el candado junto a la dirección y permití la ubicación, o escribí tu dirección arriba. '+WAHELP);
+   else say('No pudimos obtener tu ubicación. Revisá que el GPS esté activo, intentá de nuevo o escribí la dirección arriba.');
   },{enableHighAccuracy:true,timeout:12000,maximumAge:60000})
- }catch(err){geo.querySelector('span').textContent='Usar mi ubicación actual';say('No pudimos pedir la ubicación aquí. Escribí la dirección o enviala desde WhatsApp.')}
+ }catch(err){reset();say('Esta vista previa no permite pedir la ubicación. '+WAHELP)}
 };
 const tk=document.getElementById('ticket'),veil=document.getElementById('veil');
 const openT=v=>{tk.classList.toggle('on',v);veil.classList.toggle('on',v);tk.setAttribute('aria-hidden',!v)};
@@ -444,6 +518,7 @@ st.classList.toggle('open',open);
 st.querySelector('span').textContent=open?`Pedidos abiertos: entrega el lunes ${fecha}`:`Pedí este fin de semana y recibilo el lunes ${fecha}`;
 
 update();
+{const src=document.getElementById('rffsrc');const still='img/rf-fuego-quieto.webp';if(matchMedia('(prefers-reduced-motion: reduce)').matches)src.src=still;document.querySelectorAll('[data-rff]').forEach(i=>i.src=src.src);}
 }
 </script>
 </body>
