@@ -1,0 +1,12 @@
+{
+  "name": "mojitazz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Mojitazz",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');for(const f of ['index.html','img'])fs.cpSync(f,'dist/'+f,{recursive:true});console.log('Build OK -> dist/')\""
+  }
+}
