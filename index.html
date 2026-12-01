@@ -234,6 +234,18 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
 .pzgrid li::before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:#6aa83a;color:#151513;font:900 11px/17px Nunito;text-align:center}
 .pzthanks{margin:0;text-align:center;font:italic 500 20px Lora,serif;color:#f7f3ea}
 .pzthanks span{display:block;margin-top:6px;font:900 17px Nunito;font-style:normal;color:#9fd36b}
+
+/* logo nuevo de la clienta */
+.logo .wm{height:52px;width:auto}
+.wm-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wm-l{display:none}:root:not([data-theme=light]) .wm-d{display:block}}
+:root[data-theme=dark] .wm-l{display:none}:root[data-theme=dark] .wm-d{display:block}
+footer .flogo .wm{height:84px;width:auto;display:block}
+.tw{position:relative;width:min(100%,440px);margin:0 0 26px}
+.hero h1.hlogo{margin:0;font-size:clamp(64px,8vw,96px);line-height:0;aspect-ratio:1;border-radius:50%;background:#fef6e9;padding:3%;box-shadow:0 26px 60px -24px #3a231666,0 0 0 1px #e4d3b8;overflow:hidden}
+.hero h1.hlogo img{width:100%;height:100%;border-radius:50%}
+.tw .byfire{font-size:clamp(64px,8vw,96px);right:-.32em;bottom:.05em;z-index:2}
+@media(max-width:760px){.tw{width:min(82vw,380px);margin:0 auto 22px}.logo .wm{height:44px}.hero .voice,.hero p.lead{margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -241,7 +253,7 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
 
 <header>
   <div class="nav">
-    <a class="logo brush" href="#inicio">Mojitazz<small>ARTESANAL</small></a>
+    <a class="logo" href="#inicio"><img class="wm wm-l" src="img/wordmark.webp" alt="Mojitazz Artesanal" width="600" height="254"><img class="wm wm-d" src="img/wordmark-claro.webp" alt="" width="600" height="254" aria-hidden="true"></a>
     <nav aria-label="Secciones">
       <a href="#temporada">Temporada</a>
       <a href="#reposteria">Repostería</a>
@@ -257,9 +269,8 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
   <svg class="leaf" width="180" height="180" viewBox="0 0 100 100" style="left:-30px;bottom:-20px" aria-hidden="true"><path d="M10 90 C30 60 50 40 90 12" stroke="currentColor" stroke-width="3" fill="none"/><g fill="currentColor"><ellipse cx="34" cy="62" rx="12" ry="5" transform="rotate(-50 34 62)"/><ellipse cx="50" cy="46" rx="12" ry="5" transform="rotate(-30 50 46)"/><ellipse cx="66" cy="32" rx="11" ry="4.5" transform="rotate(-60 66 32)"/><ellipse cx="44" cy="70" rx="11" ry="4.5" transform="rotate(10 44 70)"/></g></svg>
   <div class="wrap">
     <div>
-      <div class="tw"><h1 class="brush">Mojitazz</h1>
+      <div class="tw"><h1 class="hlogo"><img src="img/logo-mojitazz.webp" alt="Mojitazz Artesanal" width="900" height="900"></h1>
       <a class="byfire" href="https://rfcreativestudio.com/" target="_blank" rel="noopener" title="RF Creative Studio" aria-label="by RF, RF Creative Studio"><span class="by brush">by</span><img class="rffire" id="rffsrc" src="img/rf-fuego.webp" alt="" width="280" height="197"></a></div>
-      <span class="art">ARTESANAL</span>
       <p class="voice">Hay sabores que <em>no se improvisan.</em></p>
       <p class="lead">Repostería y pizzas hechas en casa, sin prisa y con paciencia, para Cariari y alrededores. Pedí el fin de semana y te lo llevamos el lunes, con express gratis.</p>
       <div class="ctas">
@@ -341,7 +352,7 @@ footer p{margin:4px 0;color:#e2d0b6;font-size:15px}
   <div class="band" style="padding-bottom:0">
     <div class="wrap">
       <div>
-        <div class="logo brush">Mojitazz<small>ARTESANAL</small></div>
+        <div class="logo flogo"><img class="wm" src="img/wordmark-claro.webp" alt="Mojitazz Artesanal" width="600" height="254"></div>
         <p style="margin-top:12px">Repostería y pizzería artesanal.</p>
       </div>
       <div>
