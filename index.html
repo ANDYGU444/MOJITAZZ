@@ -29,6 +29,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
@@ -60,6 +61,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .hero .voice{color:var(--ink);max-width:30ch}
 .hero .voice em{color:var(--caramel);font-style:italic}
 .hero p.lead{color:var(--soft);max-width:46ch;margin:14px 0 26px}
+.hero p.lead strong{color:var(--choco);font-weight:800}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:15px}
 .status i{width:10px;height:10px;border-radius:50%;background:var(--caramel);flex:none}
@@ -274,10 +276,10 @@ footer .flogo .wm{height:84px;width:auto;display:block}
   <svg class="leaf" width="180" height="180" viewBox="0 0 100 100" style="left:-30px;bottom:-20px" aria-hidden="true"><path d="M10 90 C30 60 50 40 90 12" stroke="currentColor" stroke-width="3" fill="none"/><g fill="currentColor"><ellipse cx="34" cy="62" rx="12" ry="5" transform="rotate(-50 34 62)"/><ellipse cx="50" cy="46" rx="12" ry="5" transform="rotate(-30 50 46)"/><ellipse cx="66" cy="32" rx="11" ry="4.5" transform="rotate(-60 66 32)"/><ellipse cx="44" cy="70" rx="11" ry="4.5" transform="rotate(10 44 70)"/></g></svg>
   <div class="wrap">
     <div>
-      <div class="tw"><h1 class="hlogo"><img src="img/logo-mojitazz.webp" alt="Mojitazz Artesanal" width="900" height="900"></h1>
+      <div class="tw"><h1 class="hlogo"><img src="img/logo-mojitazz.webp" alt="" width="900" height="900"><span class="sr-only">Mojitazz Artesanal: repostería y pizzería artesanal en Cariari</span></h1>
       <a class="byfire" href="https://rfcreativestudio.com/" target="_blank" rel="noopener" title="RF Creative Studio" aria-label="by RF, RF Creative Studio"><span class="by brush">by</span><img class="rffire" id="rffsrc" src="img/rf-fuego.webp" alt="" width="280" height="197"></a></div>
       <p class="voice">Hay sabores que <em>no se improvisan.</em></p>
-      <p class="lead">Repostería y pizzas hechas en casa, sin prisa y con paciencia, para Cariari y alrededores. Pedí el fin de semana y te lo llevamos el lunes, con express gratis.</p>
+      <p class="lead"><strong>Mojitazz Artesanal</strong> es repostería y pizzería hecha en casa, sin prisa y con paciencia, para Cariari y alrededores. Pedí el fin de semana y te lo llevamos el lunes, con express gratis.</p>
       <div class="ctas">
         <a class="btn main" href="#reposteria">Ver el menú</a>
         <a class="btn ghost" href="#como-pedir">Cómo pedir</a>
