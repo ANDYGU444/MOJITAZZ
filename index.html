@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Mojitazz Artesanal by RF</title>
-<meta name="description" content="Mojitazz Artesanal by RF: repostería y pizzería artesanal en Cariari. Pedidos el fin de semana, entrega el lunes. Express gratis.">
+<meta name="description" content="Mojitazz Artesanal by RF: repostería y pizzería artesanal en Cariari. Consultá la disponibilidad por WhatsApp. Express gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Lora:ital,wght@0,500;1,500&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -279,12 +279,12 @@ footer .flogo .wm{height:84px;width:auto;display:block}
       <div class="tw"><h1 class="hlogo"><img src="img/logo-mojitazz.webp" alt="" width="900" height="900"><span class="sr-only">Mojitazz Artesanal: repostería y pizzería artesanal en Cariari</span></h1>
       <a class="byfire" href="https://rfcreativestudio.com/" target="_blank" rel="noopener" title="RF Creative Studio" aria-label="by RF, RF Creative Studio"><span class="by brush">by</span><img class="rffire" id="rffsrc" src="img/rf-fuego.webp" alt="" width="280" height="197"></a></div>
       <p class="voice">Hay sabores que <em>no se improvisan.</em></p>
-      <p class="lead"><strong>Mojitazz Artesanal</strong> es repostería y pizzería hecha en casa, sin prisa y con paciencia, para Cariari y alrededores. Pedí el fin de semana y te lo llevamos el lunes, con express gratis.</p>
+      <p class="lead"><strong>Mojitazz Artesanal</strong> es repostería y pizzería hecha en casa, sin prisa y con paciencia, para Cariari y alrededores. Consultá la disponibilidad y te lo llevamos, con express gratis.</p>
       <div class="ctas">
         <a class="btn main" href="#reposteria">Ver el menú</a>
         <a class="btn ghost" href="#como-pedir">Cómo pedir</a>
       </div>
-      <div class="status" id="status"><i></i><span></span></div>
+      <div class="status" id="status"><i></i><span>Consultá la disponibilidad por WhatsApp</span></div>
     </div>
     <div class="table" aria-hidden="true">
       <figure class="pol p1" style="margin:0"><img src="img/temporada.jpg" alt=""><span>Queque de temporada</span></figure>
@@ -332,11 +332,11 @@ footer .flogo .wm{height:84px;width:auto;display:block}
   <div class="wrap">
     <h2>Cómo pedir</h2>
     <div class="steps">
-      <div class="st"><div class="when">Sábado y domingo</div><h3>Hacé tu pedido</h3><p>Escribinos por WhatsApp o armá tu pedido aquí mismo en la página.</p></div>
+      <div class="st"><div class="when">Consultá disponibilidad</div><h3>Hacé tu pedido</h3><p>Escribinos por WhatsApp o armá tu pedido aquí mismo en la página.</p></div>
       <div class="st"><div class="when">Al confirmar</div><h3>Pagá con Sinpe Móvil</h3><p>Te confirmamos el pedido y el total por WhatsApp.</p></div>
-      <div class="st"><div class="when">El lunes</div><h3>Te lo llevamos</h3><p>Entregamos en Cariari y alrededores: Guápiles, Rita, El Humo y más.</p></div>
+      <div class="st"><div class="when">En la fecha acordada</div><h3>Te lo llevamos</h3><p>Entregamos en Cariari y alrededores: Guápiles, Rita, El Humo y más.</p></div>
     </div>
-    <div class="perks"><span>Express gratis</span><span>Sinpe Móvil</span><span>Cariari y alrededores</span><span>Entregas los lunes</span></div>
+    <div class="perks"><span>Express gratis</span><span>Sinpe Móvil</span><span>Cariari y alrededores</span><span>Consultá disponibilidad</span></div>
   </div>
 </section>
 
@@ -370,8 +370,7 @@ footer .flogo .wm{height:84px;width:auto;display:block}
       <div>
         <h4>Pedidos</h4>
         <p>WhatsApp: <b>8728-6418</b></p>
-        <p>Pedidos: sábado y domingo</p>
-        <p>Entregas: lunes</p>
+        <p>Pedidos y entregas: consultá la disponibilidad</p>
         <p><a id="footWa" href="#">Escribinos por WhatsApp</a></p>
       </div>
       <div>
@@ -396,7 +395,7 @@ footer .flogo .wm{height:84px;width:auto;display:block}
 <button class="fab" id="fab" aria-label="Ver mi pedido">Mi pedido <b id="fabN">0</b></button>
 <div class="veil" id="veil"></div>
 <aside class="ticket" id="ticket" aria-label="Tu pedido" aria-hidden="true">
-  <header><h3>Pedido para el lunes</h3><button class="x" id="close" aria-label="Cerrar">×</button></header>
+  <header><h3>Tu pedido</h3><button class="x" id="close" aria-label="Cerrar">×</button></header>
   <div class="lines" id="lines"></div>
   <div class="foot">
     <div class="tot"><span>Total</span><span id="tot">₡0</span></div>
@@ -462,16 +461,16 @@ render('rep',pRep);render('piz',pPiz);
 
 const msg=()=>{
  const ids=Object.keys(cart);
- if(!ids.length)return '¡Hola Mojitazz! Quisiera hacer un pedido para el lunes.';
- const hasPz=ids.some(id=>ALL[id].pz),hasRep=ids.some(id=>!ALL[id].pz);
- let t=`¡Hola Mojitazz! Quiero hacer este pedido${hasRep&&!hasPz?' para el lunes':''}:\n`,sum=0,pend=false;
+ if(!ids.length)return '¡Hola Mojitazz! Quisiera hacer un pedido. ¿Qué disponibilidad tienen?';
+ const hasPz=ids.some(id=>ALL[id].pz);
+ let t=`¡Hola Mojitazz! Quiero hacer este pedido:\n`,sum=0,pend=false;
  for(const id of ids){const i=ALL[id],q=cart[id];
   if(i.p){sum+=i.p*q;t+=`\n• ${q} × ${i.n} (${i.u}) - ${fmt(i.p*q)}`}else{pend=true;t+=`\n• ${q} × ${i.n} - precio por confirmar`}}
  t+=`\n\nTotal: ${fmt(sum)}${pend?' + productos por confirmar':''}`;
  const nm=document.getElementById('nm').value.trim(),pl=document.getElementById('pl').value.trim();
  if(nm)t+=`\nNombre: ${nm}`;if(pl)t+=`\nEntrega en: ${pl}`;if(loc)t+=`\nMi ubicación actual: ${loc}`;
  if(hasPz)t+='\nPizzas: quedo pendiente de la ruta y hora de entrega.';
- return t+'\nPago por Sinpe Móvil (envío el comprobante antes de la entrega). ¡Gracias!';
+ return t+'\n¿Qué disponibilidad tienen?\nPago por Sinpe Móvil (envío el comprobante antes de la entrega). ¡Gracias!';
 };
 let loc='';
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
@@ -490,7 +489,7 @@ const update=()=>{
  document.getElementById('send').href=wa(msg());
  save();
 };
-['navWa','footWa'].forEach(id=>document.getElementById(id).href=wa('¡Hola Mojitazz! Quisiera hacer un pedido para el lunes.'));
+['navWa','footWa'].forEach(id=>document.getElementById(id).href=wa('¡Hola Mojitazz! Quisiera hacer un pedido. ¿Qué disponibilidad tienen?'));
 ['nm','pl'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.getElementById('send').href=wa(msg())));
 
 // ubicación actual del dispositivo
@@ -538,14 +537,6 @@ tPiz.onclick=()=>{show('pizzeria');history.replaceState(null,'','#pizzeria')};
 document.querySelectorAll('.tabs button').forEach((b,i,all)=>b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=all[(i+1)%2];o.focus();o.click()}}));
 const route=()=>{const h=location.hash.slice(1);if(h==='reposteria'||h==='pizzeria'){show(h);document.getElementById('menu').scrollIntoView()}};
 window.addEventListener('hashchange',route);route();
-
-// estado de pedidos según el día en Costa Rica
-const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Costa_Rica'}));
-const dow=now.getDay(),mon=new Date(now);mon.setDate(now.getDate()+((8-dow)%7||7));
-const fecha=mon.toLocaleDateString('es-CR',{day:'numeric',month:'long'});
-const st=document.getElementById('status'),open=dow===6||dow===0;
-st.classList.toggle('open',open);
-st.querySelector('span').textContent=open?`Pedidos abiertos: entrega el lunes ${fecha}`:`Pedí este fin de semana y recibilo el lunes ${fecha}`;
 
 update();
 {const src=document.getElementById('rffsrc');const still='img/rf-fuego-quieto.webp';if(matchMedia('(prefers-reduced-motion: reduce)').matches)src.src=still;document.querySelectorAll('[data-rff]').forEach(i=>i.src=src.src);}
