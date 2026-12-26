@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Mojitazz Artesanal by RF</title>
-<meta name="description" content="Mojitazz Artesanal by RF: repostería y pizzería artesanal en Cariari. Consultá la disponibilidad por WhatsApp. Express gratis.">
+<meta name="description" content="Mojitazz Artesanal by RF: repostería y pizzería artesanal en Cariari. Consultá la disponibilidad por WhatsApp. Express gratis en repostería.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Lora:ital,wght@0,500;1,500&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -279,7 +279,7 @@ footer .flogo .wm{height:84px;width:auto;display:block}
       <div class="tw"><h1 class="hlogo"><img src="img/logo-mojitazz.webp" alt="" width="900" height="900"><span class="sr-only">Mojitazz Artesanal: repostería y pizzería artesanal en Cariari</span></h1>
       <a class="byfire" href="https://rfcreativestudio.com/" target="_blank" rel="noopener" title="RF Creative Studio" aria-label="by RF, RF Creative Studio"><span class="by brush">by</span><img class="rffire" id="rffsrc" src="img/rf-fuego.webp" alt="" width="280" height="197"></a></div>
       <p class="voice">Hay sabores que <em>no se improvisan.</em></p>
-      <p class="lead"><strong>Mojitazz Artesanal</strong> es repostería y pizzería hecha en casa, sin prisa y con paciencia, para Cariari y alrededores. Consultá la disponibilidad y te lo llevamos, con express gratis.</p>
+      <p class="lead"><strong>Mojitazz Artesanal</strong> es repostería y pizzería hecha en casa, sin prisa y con paciencia, para Cariari y alrededores. Consultá la disponibilidad y te lo llevamos: el express es gratis en repostería y, en pizzas, tiene un costo que te confirmamos por WhatsApp.</p>
       <div class="ctas">
         <a class="btn main" href="#reposteria">Ver el menú</a>
         <a class="btn ghost" href="#como-pedir">Cómo pedir</a>
@@ -336,7 +336,7 @@ footer .flogo .wm{height:84px;width:auto;display:block}
       <div class="st"><div class="when">Al confirmar</div><h3>Pagá con Sinpe Móvil</h3><p>Te confirmamos el pedido y el total por WhatsApp.</p></div>
       <div class="st"><div class="when">En la fecha acordada</div><h3>Te lo llevamos</h3><p>Entregamos en Cariari y alrededores: Guápiles, Rita, El Humo y más.</p></div>
     </div>
-    <div class="perks"><span>Express gratis</span><span>Sinpe Móvil</span><span>Cariari y alrededores</span><span>Consultá disponibilidad</span></div>
+    <div class="perks"><span>Express gratis en repostería</span><span>Pizzas: consultá el costo del express</span><span>Sinpe Móvil</span><span>Cariari y alrededores</span><span>Consultá disponibilidad</span></div>
   </div>
 </section>
 
@@ -377,7 +377,9 @@ footer .flogo .wm{height:84px;width:auto;display:block}
         <h4>Entregas</h4>
         <p>Cariari y alrededores</p>
         <p>Guápiles, Rita, El Humo</p>
-        <p>Express gratis · Sinpe Móvil</p>
+        <p>Repostería: express gratis</p>
+        <p>Pizzas: consultá el costo del express</p>
+        <p>Pagos por Sinpe Móvil</p>
       </div>
     </div>
   </div>
@@ -400,6 +402,7 @@ footer .flogo .wm{height:84px;width:auto;display:block}
   <div class="foot">
     <div class="tot"><span>Total</span><span id="tot">₡0</span></div>
     <p class="tbd" id="tbd" hidden>Los productos por encargo se cotizan por WhatsApp.</p>
+    <p class="tbd" id="pzexp" hidden>El total no incluye el envío de las pizzas. Consultá el costo del express por WhatsApp.</p>
     <label for="nm">Tu nombre</label><input id="nm" autocomplete="name" placeholder="Ej.: María">
     <label for="pl">¿Dónde te lo llevamos?</label><input id="pl" placeholder="Ej.: Cariari, frente a la escuela">
     <button type="button" class="geo" id="geo"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Usar mi ubicación actual</span></button>
@@ -455,7 +458,7 @@ const card=i=>`<article class="item">
   ${i.sz?`<div class="szs">${i.sz.map(([z,pr])=>`<div class="sz"><div class="price">${fmt(pr)}<small>${z} pulgadas</small></div><div data-ctl="${i.id}-${z}"></div></div>`).join('')}</div>`:`<div class="row">${i.p?`<div class="price">${fmt(i.p)}<small>${i.u}</small></div>`:`<div class="price tbd">Precio por confirmar</div>`}
    <div data-ctl="${i.id}"></div></div>`}</div></article>`;
 const ctl=id=>cart[id]?`<div class="step"><button data-dec="${id}" aria-label="Quitar uno">−</button><output>${cart[id]}</output><button data-add="${id}" aria-label="Agregar uno">+</button></div>`:`<button class="add" data-add="${id}">Agregar</button>`;
-const render=(k,el)=>{el.innerHTML=MENU[k].map(c=>`<div class="cat"><h3>${c.cat}</h3></div><div class="grid">${c.items.map(card).join('')}</div>`).join('')+(k==='piz'?`<div class="pzinfo"> <div class="pzhead"><span class="it" aria-hidden="true"><i></i><i></i><i></i></span><h3>Sabor italiano, <em>hecho con pasión</em></h3><p>Pizzas artesanales con inspiración en recetas italianas, ingredientes seleccionados y preparadas especialmente para cada cliente.</p></div> <div class="pzgrid">  <div><h4>Pedidos</h4><ul><li>Trabajamos únicamente contra pedido.</li><li>Consultá la disponibilidad por WhatsApp.</li></ul></div>  <div><h4>Pagos</h4><ul><li>Todo pedido se cancela al momento de la entrega.</li><li>No trabajamos con crédito ni fiado.</li><li>Si pagás por Sinpe Móvil, enviá el comprobante antes de la entrega.</li></ul></div>  <div><h4>Entregas a domicilio</h4><ul><li>Organizamos rutas en horarios establecidos.</li><li>Entregamos según la ruta y hora que te comunicamos al confirmar.</li><li>Estate pendiente de tu pedido.</li></ul></div> </div> <p class="pzthanks">¡Gracias por elegirnos y apoyar nuestro emprendimiento! <span>Domicilios: 8728-6418</span></p></div>`:'<p class="note">¿Buscás algo especial para una ocasión? Consultanos por WhatsApp.</p>')};
+const render=(k,el)=>{el.innerHTML=MENU[k].map(c=>`<div class="cat"><h3>${c.cat}</h3></div><div class="grid">${c.items.map(card).join('')}</div>`).join('')+(k==='piz'?`<div class="pzinfo"> <div class="pzhead"><span class="it" aria-hidden="true"><i></i><i></i><i></i></span><h3>Sabor italiano, <em>hecho con pasión</em></h3><p>Pizzas artesanales con inspiración en recetas italianas, ingredientes seleccionados y preparadas especialmente para cada cliente.</p></div> <div class="pzgrid">  <div><h4>Pedidos</h4><ul><li>Trabajamos únicamente contra pedido.</li><li>Consultá la disponibilidad por WhatsApp.</li></ul></div>  <div><h4>Pagos</h4><ul><li>Todo pedido se cancela al momento de la entrega.</li><li>No trabajamos con crédito ni fiado.</li><li>Si pagás por Sinpe Móvil, enviá el comprobante antes de la entrega.</li></ul></div>  <div><h4>Entregas a domicilio</h4><ul><li><strong>El envío de las pizzas no es gratis:</strong> consultá el costo del express por WhatsApp.</li><li>Organizamos rutas en horarios establecidos.</li><li>Entregamos según la ruta y hora que te comunicamos al confirmar.</li><li>Estate pendiente de tu pedido.</li></ul></div> </div> <p class="pzthanks">¡Gracias por elegirnos y apoyar nuestro emprendimiento! <span>Domicilios: 8728-6418</span></p></div>`:'<p class="note">¿Buscás algo especial para una ocasión? Consultanos por WhatsApp.</p>')};
 const pRep=document.getElementById('p-rep'),pPiz=document.getElementById('p-piz');
 render('rep',pRep);render('piz',pPiz);
 
@@ -469,7 +472,7 @@ const msg=()=>{
  t+=`\n\nTotal: ${fmt(sum)}${pend?' + productos por confirmar':''}`;
  const nm=document.getElementById('nm').value.trim(),pl=document.getElementById('pl').value.trim();
  if(nm)t+=`\nNombre: ${nm}`;if(pl)t+=`\nEntrega en: ${pl}`;if(loc)t+=`\nMi ubicación actual: ${loc}`;
- if(hasPz)t+='\nPizzas: quedo pendiente de la ruta y hora de entrega.';
+ if(hasPz)t+='\nPizzas: ¿cuál es el costo del express? Quedo pendiente de la ruta y hora de entrega.';
  return t+'\n¿Qué disponibilidad tienen?\nPago por Sinpe Móvil (envío el comprobante antes de la entrega). ¡Gracias!';
 };
 let loc='';
@@ -486,6 +489,7 @@ const update=()=>{
   return `<div class="ln"><span class="q">${q}×</span><span class="n">${esc(i.n)}<small>${i.p?esc(i.u):'Precio por confirmar'}</small></span><span class="v">${i.p?fmt(i.p*q):'-'}</span><button data-rm="${id}">Quitar</button></div>`}).join(''):'<p class="empty">Tu pedido está vacío. Agregá algo rico del menú.</p>';
  document.getElementById('tot').textContent=fmt(sum)+(pend?' +':'');
  document.getElementById('tbd').hidden=!pend;
+ document.getElementById('pzexp').hidden=!ids.some(id=>ALL[id].pz);
  document.getElementById('send').href=wa(msg());
  save();
 };
